@@ -1,0 +1,3972 @@
+{
+  "$defs": {
+    "AgentError": {
+      "description": "`ellipsis.agent.error`: the agent's turn failed. The body says why.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "error.type": {
+          "default": "_OTHER",
+          "description": "Why the turn failed, such as `invalid_structured_output` or `no_response`. `_OTHER` when unknown.",
+          "title": "Error.Type",
+          "type": "string",
+          "x-ellipsis-field": "error_type"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "AgentError",
+      "type": "object"
+    },
+    "AgentMessage": {
+      "description": "`ellipsis.agent.message`: the agent wrote a block of text. The body is\nthe text.",
+      "properties": {
+        "ellipsis.agent.item.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The harness's ID for the block, when it gives one.",
+          "title": "Ellipsis.Agent.Item.Id",
+          "x-ellipsis-field": "item_id"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "AgentMessage",
+      "type": "object"
+    },
+    "AgentPlan": {
+      "description": "`ellipsis.agent.plan`: the agent's plan, whole, each time it changes.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.plan.entries": {
+          "description": "The plan's entries in order, each with its `content`, `status`, and `priority`.",
+          "items": {},
+          "title": "Ellipsis.Plan.Entries",
+          "type": "array",
+          "x-ellipsis-field": "entries"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "AgentPlan",
+      "type": "object"
+    },
+    "AgentResult": {
+      "description": "`ellipsis.agent.result`: the agent finished its turn.",
+      "properties": {
+        "ellipsis.agent.structured_output": {
+          "default": null,
+          "description": "The structured result the turn returned, when the session asked for one.",
+          "title": "Ellipsis.Agent.Structured Output",
+          "x-ellipsis-field": "structured_output"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "AgentResult",
+      "type": "object"
+    },
+    "AgentThought": {
+      "description": "`ellipsis.agent.thought`: the agent's summary of its reasoning, as the\nharness shows it. The body is the summary.",
+      "properties": {
+        "ellipsis.agent.item.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The harness's ID for the block, when it gives one.",
+          "title": "Ellipsis.Agent.Item.Id",
+          "x-ellipsis-field": "item_id"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "AgentThought",
+      "type": "object"
+    },
+    "ChildMessage": {
+      "description": "`ellipsis.child.message`: a child agent wrote text. The body is the\ntext.",
+      "properties": {
+        "ellipsis.child.parent_id": {
+          "description": "The child agent or tool call the text came from.",
+          "title": "Ellipsis.Child.Parent Id",
+          "type": "string",
+          "x-ellipsis-field": "parent_id"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.child.parent_id"
+      ],
+      "title": "ChildMessage",
+      "type": "object"
+    },
+    "ChildUpdated": {
+      "description": "`ellipsis.child.updated`: a child agent started or changed state.",
+      "properties": {
+        "ellipsis.child.id": {
+          "description": "The child agent's ID.",
+          "title": "Ellipsis.Child.Id",
+          "type": "string",
+          "x-ellipsis-field": "child_id"
+        },
+        "ellipsis.child.parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The child agent this one runs under.",
+          "title": "Ellipsis.Child.Parent Id",
+          "x-ellipsis-field": "parent_id"
+        },
+        "ellipsis.child.status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The child agent's state, as its harness names it.",
+          "title": "Ellipsis.Child.Status",
+          "x-ellipsis-field": "status"
+        },
+        "ellipsis.child.title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The child agent's title.",
+          "title": "Ellipsis.Child.Title",
+          "x-ellipsis-field": "title"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.child.id"
+      ],
+      "title": "ChildUpdated",
+      "type": "object"
+    },
+    "ComputeCostSplit": {
+      "description": "What compute cost, in millicents, split by who paid (Ellipsis credit or your own E2B API key).",
+      "properties": {
+        "e2b": {
+          "default": 0,
+          "description": "CPU and memory paid by your own E2B API key, at list price, in millicents.",
+          "title": "E2B",
+          "type": "integer"
+        },
+        "platform": {
+          "default": 0,
+          "description": "CPU and memory charged to Ellipsis credit, in millicents.",
+          "title": "Platform",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "description": "All compute cost, in millicents. It is the sum of platform and e2b, and of cpu and memory.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "title": "ComputeCostSplit",
+      "type": "object"
+    },
+    "ContextUpdated": {
+      "description": "`ellipsis.context.updated`: how full the agent's context window is.",
+      "properties": {
+        "ellipsis.context.size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The context window's size, in tokens.",
+          "title": "Ellipsis.Context.Size",
+          "x-ellipsis-field": "size"
+        },
+        "ellipsis.context.used": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tokens in the context window.",
+          "title": "Ellipsis.Context.Used",
+          "x-ellipsis-field": "used"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "ContextUpdated",
+      "type": "object"
+    },
+    "Cost": {
+      "description": "What something cost, in millicents.",
+      "properties": {
+        "charged": {
+          "default": 0,
+          "description": "What Ellipsis charged to credit, in millicents. It is everything except what your own API keys or a subscription paid.",
+          "title": "Charged",
+          "type": "integer"
+        },
+        "compute": {
+          "$ref": "#/$defs/ComputeCostSplit",
+          "description": "The same CPU and memory spend together, split by who paid."
+        },
+        "cpu": {
+          "default": 0,
+          "description": "CPU spend in millicents.",
+          "title": "Cpu",
+          "type": "integer"
+        },
+        "fee": {
+          "default": 0,
+          "description": "Platform fee in millicents.",
+          "title": "Fee",
+          "type": "integer"
+        },
+        "llm": {
+          "$ref": "#/$defs/LlmCost",
+          "description": "LLM token cost, in total and by model, split by who paid."
+        },
+        "memory": {
+          "default": 0,
+          "description": "Memory spend in millicents.",
+          "title": "Memory",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "description": "Everything it cost, whoever paid, in millicents. It is the sum of llm.all.total, cpu, memory, and fee, and it is what the budget caps.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "title": "Cost",
+      "type": "object"
+    },
+    "EnvironmentAsleep": {
+      "description": "`ellipsis.environment.asleep`: the environment stopped, and its files are\nkept for the next message.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "EnvironmentAsleep",
+      "type": "object"
+    },
+    "EnvironmentAwake": {
+      "description": "`ellipsis.environment.awake`: the environment started.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "EnvironmentAwake",
+      "type": "object"
+    },
+    "EnvironmentDetail": {
+      "description": "What one step of preparing the environment found.",
+      "properties": {
+        "cache_tier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the environment's image was found, one of `exact`, `incremental`, or `full`.",
+          "title": "Cache Tier"
+        },
+        "resumed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the environment started with the session's saved files.",
+          "title": "Resumed"
+        }
+      },
+      "title": "EnvironmentDetail",
+      "type": "object"
+    },
+    "EnvironmentOutput": {
+      "description": "Output from preparing the environment, including the account's own\nhooks. The record has no event name, and its body is the output's lines\njoined with a line feed.",
+      "properties": {
+        "ellipsis.environment.chunk": {
+          "description": "The chunk's position within its step, starting at 0.",
+          "title": "Ellipsis.Environment.Chunk",
+          "type": "integer",
+          "x-ellipsis-field": "chunk"
+        },
+        "ellipsis.environment.phase": {
+          "description": "The phase that wrote the output.",
+          "title": "Ellipsis.Environment.Phase",
+          "type": "string",
+          "x-ellipsis-field": "phase"
+        },
+        "ellipsis.environment.step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The part of the phase that wrote the output, such as one hook.",
+          "title": "Ellipsis.Environment.Step",
+          "x-ellipsis-field": "step"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.iostream": {
+          "description": "`stdout` or `stderr`. Output on `stderr` is not by itself a failure.",
+          "title": "Log.Iostream",
+          "type": "string",
+          "x-ellipsis-field": "iostream"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "log.iostream",
+        "ellipsis.environment.phase",
+        "ellipsis.environment.chunk"
+      ],
+      "title": "EnvironmentOutput",
+      "type": "object"
+    },
+    "EnvironmentPhase": {
+      "description": "`ellipsis.environment.phase`: one step of preparing the environment\nstarted, completed, or failed. Phases are an open set.",
+      "properties": {
+        "ellipsis.environment.detail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EnvironmentDetail"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the phase found.",
+          "x-ellipsis-field": "detail"
+        },
+        "ellipsis.environment.duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How long the phase took.",
+          "title": "Ellipsis.Environment.Duration Ms",
+          "x-ellipsis-field": "duration_ms"
+        },
+        "ellipsis.environment.phase": {
+          "description": "The phase, such as `image`, `clone`, `setup`, or `hooks`.",
+          "title": "Ellipsis.Environment.Phase",
+          "type": "string",
+          "x-ellipsis-field": "phase"
+        },
+        "ellipsis.environment.phase_status": {
+          "description": "`started`, `completed`, or `failed`.",
+          "title": "Ellipsis.Environment.Phase Status",
+          "type": "string",
+          "x-ellipsis-field": "phase_status"
+        },
+        "ellipsis.environment.step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The part of the phase, such as one hook.",
+          "title": "Ellipsis.Environment.Step",
+          "x-ellipsis-field": "step"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.environment.phase",
+        "ellipsis.environment.phase_status"
+      ],
+      "title": "EnvironmentPhase",
+      "type": "object"
+    },
+    "EnvironmentReady": {
+      "description": "`ellipsis.environment.ready`: the environment is prepared and the agent is\nabout to start.",
+      "properties": {
+        "ellipsis.environment.duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How long preparing the environment took.",
+          "title": "Ellipsis.Environment.Duration Ms",
+          "x-ellipsis-field": "duration_ms"
+        },
+        "ellipsis.environment.repositories": {
+          "description": "The repositories checked out.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ellipsis.Environment.Repositories",
+          "type": "array",
+          "x-ellipsis-field": "repositories"
+        },
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "EnvironmentReady",
+      "type": "object"
+    },
+    "ErrorReason": {
+      "description": "Why a message failed, was stopped, or was cancelled, or why a session\nthat needed approval never started.",
+      "enum": [
+        "error",
+        "tool_call_failed",
+        "budget_hit",
+        "payment_required",
+        "usage_limit_exceeded",
+        "blocked",
+        "contact_email_required",
+        "lifecycle_hook_failed",
+        "missing_repo_access",
+        "missing_token_permissions",
+        "missing_environment_variables",
+        "missing_github_integration",
+        "agent_unavailable",
+        "approval_denied",
+        "approval_expired",
+        "upstream_unavailable",
+        "compute_provider_unavailable",
+        "unsupported_configuration",
+        "execution_disabled",
+        "interrupted",
+        "stopped",
+        "timeout"
+      ],
+      "title": "ErrorReason",
+      "type": "string"
+    },
+    "GithubAccountSnippet": {
+      "description": "Sometimes the GitHub API returns a user of github (can include bots)\nusing this snippet instead of the full GithubAccount model. One example,\nis when the API returns a pull request.\n\nThis is the least amount of info we need to represent a GitHub account.",
+      "properties": {
+        "avatar_url": {
+          "title": "Avatar Url",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "login": {
+          "title": "Login",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "type": {
+          "$ref": "#/$defs/GithubAccountType"
+        }
+      },
+      "required": [
+        "id",
+        "login",
+        "type",
+        "avatar_url"
+      ],
+      "title": "GithubAccountSnippet",
+      "type": "object"
+    },
+    "GithubAccountType": {
+      "enum": [
+        "User",
+        "Organization",
+        "Bot",
+        "Mannequin"
+      ],
+      "title": "GithubAccountType",
+      "type": "string"
+    },
+    "GithubCommitPushed": {
+      "description": "`ellipsis.github.commit.pushed`: a push from the environment delivered\ncommits to a branch on GitHub.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.scm": {
+          "$ref": "#/$defs/SessionScm",
+          "description": "The part of the session's `scm` the push added. It holds the repository with the branch and commit the push reached, and the commits it delivered, newest first.",
+          "x-ellipsis-field": "scm"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.scm"
+      ],
+      "title": "GithubCommitPushed",
+      "type": "object"
+    },
+    "GithubPullRequestOpened": {
+      "description": "`ellipsis.github.pull_request.opened`: the session opened a pull request\non GitHub.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.scm": {
+          "$ref": "#/$defs/SessionScm",
+          "description": "The part of the session's `scm` the pull request added. It holds the repository with that pull request alone, as the session first recorded it.",
+          "x-ellipsis-field": "scm"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.scm"
+      ],
+      "title": "GithubPullRequestOpened",
+      "type": "object"
+    },
+    "GithubRepositorySnippet": {
+      "description": "A GitHub repository, named by its owner and name.",
+      "properties": {
+        "id": {
+          "description": "The GitHub repository id.",
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "description": "The repository name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "owner": {
+          "description": "The repository owner's login.",
+          "title": "Owner",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "owner",
+        "name"
+      ],
+      "title": "GithubRepositorySnippet",
+      "type": "object"
+    },
+    "InferenceDetails": {
+      "description": "`gen_ai.client.inference.operation.details`: one request the agent made\nto its model, including a failed attempt the harness retried, as the\nmodel proxy measured it. Request and response bodies are never\nrecorded.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.inference.request.id": {
+          "description": "Ellipsis's ID for the request attempt.",
+          "title": "Ellipsis.Inference.Request.Id",
+          "type": "string",
+          "x-ellipsis-field": "request_id"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "error.type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the request failed, when it did.",
+          "title": "Error.Type",
+          "x-ellipsis-field": "error_type"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "gen_ai.operation.name": {
+          "description": "`chat` or `generate_content`.",
+          "title": "Gen Ai.Operation.Name",
+          "type": "string",
+          "x-ellipsis-field": "operation_name"
+        },
+        "gen_ai.provider.name": {
+          "description": "Who served the request, one of `anthropic`, `openai`, or `openrouter`, or `_OTHER` when it is unknown.",
+          "title": "Gen Ai.Provider.Name",
+          "type": "string",
+          "x-ellipsis-field": "provider_name"
+        },
+        "gen_ai.request.model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The model the request named.",
+          "title": "Gen Ai.Request.Model",
+          "x-ellipsis-field": "request_model"
+        },
+        "gen_ai.response.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The provider's ID for the response.",
+          "title": "Gen Ai.Response.Id",
+          "x-ellipsis-field": "response_id"
+        },
+        "gen_ai.response.model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The model that answered, when the response names one.",
+          "title": "Gen Ai.Response.Model",
+          "x-ellipsis-field": "response_model"
+        },
+        "gen_ai.usage.cache_creation.input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Input tokens written to the provider's cache, part of `gen_ai.usage.input_tokens`.",
+          "title": "Gen Ai.Usage.Cache Creation.Input Tokens",
+          "x-ellipsis-field": "cache_creation_input_tokens"
+        },
+        "gen_ai.usage.cache_read.input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Input tokens read from the provider's cache, part of `gen_ai.usage.input_tokens`.",
+          "title": "Gen Ai.Usage.Cache Read.Input Tokens",
+          "x-ellipsis-field": "cache_read_input_tokens"
+        },
+        "gen_ai.usage.input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Every input token, cached or not.",
+          "title": "Gen Ai.Usage.Input Tokens",
+          "x-ellipsis-field": "input_tokens"
+        },
+        "gen_ai.usage.output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Output tokens.",
+          "title": "Gen Ai.Usage.Output Tokens",
+          "x-ellipsis-field": "output_tokens"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "gen_ai.operation.name",
+        "gen_ai.provider.name",
+        "ellipsis.inference.request.id"
+      ],
+      "title": "InferenceDetails",
+      "type": "object"
+    },
+    "LlmCost": {
+      "description": "What LLM tokens cost, in total and by model.",
+      "properties": {
+        "all": {
+          "$ref": "#/$defs/LlmCostSplit",
+          "description": "Token cost across every model."
+        },
+        "by_model": {
+          "description": "Token cost for each model that used tokens.",
+          "items": {
+            "$ref": "#/$defs/ModelLlmCostSplit"
+          },
+          "title": "By Model",
+          "type": "array"
+        }
+      },
+      "title": "LlmCost",
+      "type": "object"
+    },
+    "LlmCostSplit": {
+      "description": "What LLM tokens cost, in millicents, split by who paid (Ellipsis credit, your own Anthropic or OpenAI API key, or a subscription).",
+      "properties": {
+        "anthropic": {
+          "default": 0,
+          "description": "Token cost paid by your own Anthropic API key, at list price, in millicents.",
+          "title": "Anthropic",
+          "type": "integer"
+        },
+        "claude_subscription": {
+          "default": 0,
+          "description": "Token cost paid by a Claude subscription, at Ellipsis rates, in millicents.",
+          "title": "Claude Subscription",
+          "type": "integer"
+        },
+        "codex_subscription": {
+          "default": 0,
+          "description": "Token cost paid by a Codex subscription, at Ellipsis rates, in millicents.",
+          "title": "Codex Subscription",
+          "type": "integer"
+        },
+        "openai": {
+          "default": 0,
+          "description": "Token cost paid by your own OpenAI API key, at list price, in millicents.",
+          "title": "Openai",
+          "type": "integer"
+        },
+        "platform": {
+          "default": 0,
+          "description": "Token cost charged to Ellipsis credit, in millicents.",
+          "title": "Platform",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "description": "All token cost, in millicents. It is the sum of platform, anthropic, openai, claude_subscription, and codex_subscription.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "title": "LlmCostSplit",
+      "type": "object"
+    },
+    "LogAttributes": {
+      "description": "The attributes on every record of a session's log.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "LogAttributes",
+      "type": "object"
+    },
+    "MessageEnded": {
+      "description": "`ellipsis.message.ended`: the answer to the message ended. Messages\nanswered together each get this record, and the spend is on the last.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.cost": {
+          "$ref": "#/$defs/Cost",
+          "description": "What answering the message cost, in millicents.",
+          "x-ellipsis-field": "cost"
+        },
+        "ellipsis.message.duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How long answering the message took.",
+          "title": "Ellipsis.Message.Duration Ms",
+          "x-ellipsis-field": "duration_ms"
+        },
+        "ellipsis.message.error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SessionError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the answer did not complete, the same object as the session's `error`.",
+          "x-ellipsis-field": "error"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.message.status": {
+          "description": "`completed` when the message was answered, else `failed`, `stopped`, or `cancelled`.",
+          "title": "Ellipsis.Message.Status",
+          "type": "string",
+          "x-ellipsis-field": "status"
+        },
+        "ellipsis.message.tokens": {
+          "$ref": "#/$defs/Tokens",
+          "description": "The tokens answering the message used.",
+          "x-ellipsis-field": "tokens"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "error.type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The error's `reason` when the message failed.",
+          "title": "Error.Type",
+          "x-ellipsis-field": "error_type"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.message.status"
+      ],
+      "title": "MessageEnded",
+      "type": "object"
+    },
+    "MessageQueued": {
+      "description": "`ellipsis.message.queued`: the message waits because its account or its\nagent already has as many sessions alive as its limit allows.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.queue.limit": {
+          "description": "The limit of sessions alive the message waits on.",
+          "title": "Ellipsis.Queue.Limit",
+          "type": "integer",
+          "x-ellipsis-field": "limit"
+        },
+        "ellipsis.queue.limit_scope": {
+          "description": "`account` when the account reached its limit, `agent` when the session's agent reached its `queue.concurrency.max`.",
+          "title": "Ellipsis.Queue.Limit Scope",
+          "type": "string",
+          "x-ellipsis-field": "limit_scope"
+        },
+        "ellipsis.queue.sessions_alive": {
+          "description": "How many sessions were alive when the message arrived.",
+          "title": "Ellipsis.Queue.Sessions Alive",
+          "type": "integer",
+          "x-ellipsis-field": "sessions_alive"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.queue.sessions_alive",
+        "ellipsis.queue.limit",
+        "ellipsis.queue.limit_scope"
+      ],
+      "title": "MessageQueued",
+      "type": "object"
+    },
+    "MessageReceived": {
+      "description": "`ellipsis.message.received`: the session received a message. The body is\nthe message text, with one `[Image #N]` marker per attached image.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.author": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Display attribution of the message's sender.",
+          "title": "Ellipsis.Message.Author",
+          "x-ellipsis-field": "author"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.message.images": {
+          "description": "The images attached to the message, metadata only.",
+          "items": {
+            "$ref": "#/$defs/SessionMessageImage"
+          },
+          "title": "Ellipsis.Message.Images",
+          "type": "array",
+          "x-ellipsis-field": "images"
+        },
+        "ellipsis.message.index": {
+          "description": "The message's position in the session, starting at 0.",
+          "title": "Ellipsis.Message.Index",
+          "type": "integer",
+          "x-ellipsis-field": "index"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.message.index"
+      ],
+      "title": "MessageReceived",
+      "type": "object"
+    },
+    "MessageRequeued": {
+      "description": "`ellipsis.message.requeued`: the agent was interrupted before answering,\nso the message starts again on a fresh environment. That later start is a\nnew record.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "MessageRequeued",
+      "type": "object"
+    },
+    "MessageStarted": {
+      "description": "`ellipsis.message.started`: the agent began answering the message.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "MessageStarted",
+      "type": "object"
+    },
+    "ModelLlmCostSplit": {
+      "description": "What one model's tokens cost, in millicents, split by who paid.",
+      "properties": {
+        "anthropic": {
+          "default": 0,
+          "description": "Token cost paid by your own Anthropic API key, at list price, in millicents.",
+          "title": "Anthropic",
+          "type": "integer"
+        },
+        "claude_subscription": {
+          "default": 0,
+          "description": "Token cost paid by a Claude subscription, at Ellipsis rates, in millicents.",
+          "title": "Claude Subscription",
+          "type": "integer"
+        },
+        "codex_subscription": {
+          "default": 0,
+          "description": "Token cost paid by a Codex subscription, at Ellipsis rates, in millicents.",
+          "title": "Codex Subscription",
+          "type": "integer"
+        },
+        "model": {
+          "description": "The model that used these tokens.",
+          "title": "Model",
+          "type": "string"
+        },
+        "openai": {
+          "default": 0,
+          "description": "Token cost paid by your own OpenAI API key, at list price, in millicents.",
+          "title": "Openai",
+          "type": "integer"
+        },
+        "platform": {
+          "default": 0,
+          "description": "Token cost charged to Ellipsis credit, in millicents.",
+          "title": "Platform",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "description": "All token cost, in millicents. It is the sum of platform, anthropic, openai, claude_subscription, and codex_subscription.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelLlmCostSplit",
+      "type": "object"
+    },
+    "ModelTokenCounts": {
+      "description": "Token counts for one model.",
+      "properties": {
+        "cache_creation": {
+          "default": 0,
+          "description": "Tokens written to the prompt cache.",
+          "title": "Cache Creation",
+          "type": "integer"
+        },
+        "cache_read": {
+          "default": 0,
+          "description": "Tokens read from the prompt cache.",
+          "title": "Cache Read",
+          "type": "integer"
+        },
+        "input": {
+          "default": 0,
+          "description": "Input tokens used.",
+          "title": "Input",
+          "type": "integer"
+        },
+        "model": {
+          "description": "The model that used these tokens.",
+          "title": "Model",
+          "type": "string"
+        },
+        "output": {
+          "default": 0,
+          "description": "Output tokens used.",
+          "title": "Output",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "description": "All tokens used, including prompt cache reads and writes. Token cost is priced on this.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelTokenCounts",
+      "type": "object"
+    },
+    "PullRequest": {
+      "description": "A GitHub pull request. A session's pull requests are read live. A review's is kept as it was when the review ran.",
+      "properties": {
+        "additions": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lines added, null until GitHub reports them.",
+          "title": "Additions"
+        },
+        "author": {
+          "$ref": "#/$defs/GithubAccountSnippet",
+          "description": "Who opened the pull request."
+        },
+        "base": {
+          "$ref": "#/$defs/PullRequestBranch",
+          "description": "The branch the changes merge into."
+        },
+        "changed_files": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Files changed, null until GitHub reports them.",
+          "title": "Changed Files"
+        },
+        "commits": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Commits, null until GitHub reports them.",
+          "title": "Commits"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "deletions": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lines deleted, null until GitHub reports them.",
+          "title": "Deletions"
+        },
+        "head": {
+          "$ref": "#/$defs/PullRequestBranch",
+          "description": "The branch with the changes."
+        },
+        "id": {
+          "description": "The pull request's GitHub id.",
+          "title": "Id",
+          "type": "integer"
+        },
+        "merged_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Merged At"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "repository": {
+          "$ref": "#/$defs/GithubRepositorySnippet",
+          "description": "The repository the pull request merges into."
+        },
+        "status": {
+          "$ref": "#/$defs/PullRequestStatus"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "url": {
+          "description": "The pull request on GitHub.",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "url",
+        "title",
+        "repository",
+        "author",
+        "status",
+        "head",
+        "base",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "PullRequest",
+      "type": "object"
+    },
+    "PullRequestBranch": {
+      "description": "One side of a pull request, a branch and the commit it pointed at.",
+      "properties": {
+        "ref": {
+          "description": "The branch name.",
+          "title": "Ref",
+          "type": "string"
+        },
+        "sha": {
+          "description": "The commit the branch pointed at.",
+          "title": "Sha",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "sha"
+      ],
+      "title": "PullRequestBranch",
+      "type": "object"
+    },
+    "PullRequestStatus": {
+      "enum": [
+        "open",
+        "draft",
+        "merged",
+        "closed"
+      ],
+      "type": "string"
+    },
+    "SessionClosed": {
+      "description": "`ellipsis.session.closed`: the session closed permanently.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id"
+      ],
+      "title": "SessionClosed",
+      "type": "object"
+    },
+    "SessionError": {
+      "description": "Why the last message failed, was stopped, or was cancelled, or why a\nsession that needed approval never started. Cleared when the next message\nstarts.",
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A human-readable explanation.",
+          "title": "Detail"
+        },
+        "reason": {
+          "$ref": "#/$defs/ErrorReason",
+          "description": "What went wrong."
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "SessionError",
+      "type": "object"
+    },
+    "SessionGit": {
+      "description": "Every repo the session touched. Small enough to ride on `sessions`\nand be returned by every session read.",
+      "properties": {
+        "repos": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SessionGitRepo"
+          },
+          "title": "Repos",
+          "type": "array"
+        }
+      },
+      "title": "SessionGit",
+      "type": "object"
+    },
+    "SessionGitCommit": {
+      "description": "One commit the session created in this repo (everything past the\nprovisioning checkout's sha), captured from the environment rather than the\ntranscript so it stays correct through amends, rebases, and commits made by\nscripts. The repo is the parent object, so it is not repeated here.",
+      "properties": {
+        "committed_at": {
+          "format": "date-time",
+          "title": "Committed At",
+          "type": "string"
+        },
+        "pushed": {
+          "title": "Pushed",
+          "type": "boolean"
+        },
+        "sha": {
+          "title": "Sha",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha",
+        "subject",
+        "committed_at",
+        "pushed"
+      ],
+      "title": "SessionGitCommit",
+      "type": "object"
+    },
+    "SessionGitFile": {
+      "description": "One file's uncommitted change, as `git diff HEAD --numstat` reports it\n(with intent-to-add, so a brand-new file still counts).",
+      "properties": {
+        "additions": {
+          "title": "Additions",
+          "type": "integer"
+        },
+        "deletions": {
+          "title": "Deletions",
+          "type": "integer"
+        },
+        "patch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The file's unified diff, `diff --git` header included, exactly as git emitted it. Null when the session's diff passed 100 KB and this file was left out.",
+          "title": "Patch"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "status",
+        "additions",
+        "deletions"
+      ],
+      "title": "SessionGitFile",
+      "type": "object"
+    },
+    "SessionGitPr": {
+      "description": "A pull request the session opened in this repo, written the moment the\ncreating tool call's result lands (see extract_session_prs.PrCreateWatcher).\nLive PR state (open/merged/closed) is not stored \u2014 it lives on gh_prs,\njoined via `gh_pr_id` (GET /frontend/agents/sessions/{id}/git). The repo is\nthe parent object, so it is not repeated here.",
+      "properties": {
+        "gh_pr_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gh Pr Id"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "pull_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PullRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The pull request as GitHub last reported it. Null until Ellipsis has read it from GitHub."
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "url"
+      ],
+      "title": "SessionGitPr",
+      "type": "object"
+    },
+    "SessionGitRepo": {
+      "description": "One checkout in the session's environment and everything the session did\nto it, split by whether it survived the environment.",
+      "properties": {
+        "commits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SessionGitCommit"
+          },
+          "title": "Commits",
+          "type": "array"
+        },
+        "commits_total": {
+          "default": 0,
+          "title": "Commits Total",
+          "type": "integer"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": "string"
+        },
+        "local_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Local Commit"
+        },
+        "local_uncommitted_files": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SessionGitFile"
+          },
+          "title": "Local Uncommitted Files",
+          "type": "array"
+        },
+        "prs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SessionGitPr"
+          },
+          "title": "Prs",
+          "type": "array"
+        },
+        "remote_branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote Branch"
+        },
+        "remote_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote Commit"
+        }
+      },
+      "required": [
+        "full_name"
+      ],
+      "title": "SessionGitRepo",
+      "type": "object"
+    },
+    "SessionMessageImage": {
+      "description": "One image on a message, metadata only. `index` is the N in the\n`[Image #N]` marker in the message body.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The image's ID. `GET /v1/sessions/{session_id}/images/{id}` returns its bytes. Null when the image can't be fetched.",
+          "title": "Id"
+        },
+        "index": {
+          "description": "1-based position: the N in `[Image #N]`.",
+          "title": "Index",
+          "type": "integer"
+        },
+        "media_type": {
+          "description": "The image's MIME type.",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "size_bytes": {
+          "description": "Size of the decoded image, in bytes.",
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "media_type",
+        "size_bytes"
+      ],
+      "title": "SessionMessageImage",
+      "type": "object"
+    },
+    "SessionScm": {
+      "description": "What the session did in source control, by provider.",
+      "properties": {
+        "github": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SessionGit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Each GitHub repository in the session's environment and what the session did to it. Null if nothing was ever captured."
+        }
+      },
+      "title": "SessionScm",
+      "type": "object"
+    },
+    "TokenCounts": {
+      "description": "Token counts.",
+      "properties": {
+        "cache_creation": {
+          "default": 0,
+          "description": "Tokens written to the prompt cache.",
+          "title": "Cache Creation",
+          "type": "integer"
+        },
+        "cache_read": {
+          "default": 0,
+          "description": "Tokens read from the prompt cache.",
+          "title": "Cache Read",
+          "type": "integer"
+        },
+        "input": {
+          "default": 0,
+          "description": "Input tokens used.",
+          "title": "Input",
+          "type": "integer"
+        },
+        "output": {
+          "default": 0,
+          "description": "Output tokens used.",
+          "title": "Output",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "description": "All tokens used, including prompt cache reads and writes. Token cost is priced on this.",
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "title": "TokenCounts",
+      "type": "object"
+    },
+    "Tokens": {
+      "description": "Tokens used, in total and by model.",
+      "properties": {
+        "all": {
+          "$ref": "#/$defs/TokenCounts",
+          "description": "Token counts across every model."
+        },
+        "by_model": {
+          "description": "Token counts for each model that used tokens.",
+          "items": {
+            "$ref": "#/$defs/ModelTokenCounts"
+          },
+          "title": "By Model",
+          "type": "array"
+        }
+      },
+      "title": "Tokens",
+      "type": "object"
+    },
+    "ToolCall": {
+      "description": "A tool call. `ellipsis.tool.started` when the harness reports the call,\nand `ellipsis.tool.completed` or `ellipsis.tool.failed` when it ends; a call\nfirst seen when it ends has only the second. Both share\n`gen_ai.tool.call.id`. Titles, arguments, and results are transcript\ncontent and can be sensitive.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.tool.content": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The call's output as content blocks, which hold text, file diffs (`type` `diff`, with `path`, `oldText`, and `newText`), and terminal output.",
+          "title": "Ellipsis.Tool.Content",
+          "x-ellipsis-field": "content"
+        },
+        "ellipsis.tool.exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The exit code of a command the call ran.",
+          "title": "Ellipsis.Tool.Exit Code",
+          "x-ellipsis-field": "exit_code"
+        },
+        "ellipsis.tool.kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the tool does, one of `read`, `edit`, `delete`, `move`, `search`, `execute`, `think`, `fetch`, or `other`.",
+          "title": "Ellipsis.Tool.Kind",
+          "x-ellipsis-field": "kind"
+        },
+        "ellipsis.tool.locations": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The files and lines the call touched.",
+          "title": "Ellipsis.Tool.Locations",
+          "x-ellipsis-field": "locations"
+        },
+        "ellipsis.tool.parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The call or child agent this call ran under.",
+          "title": "Ellipsis.Tool.Parent Id",
+          "x-ellipsis-field": "parent_id"
+        },
+        "ellipsis.tool.status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "`pending`, `in_progress`, `completed`, or `failed`.",
+          "title": "Ellipsis.Tool.Status",
+          "x-ellipsis-field": "status"
+        },
+        "ellipsis.tool.title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The harness's title for the call, which can hold the command it runs.",
+          "title": "Ellipsis.Tool.Title",
+          "x-ellipsis-field": "title"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "gen_ai.tool.call.arguments": {
+          "default": null,
+          "description": "What the tool was given.",
+          "title": "Gen Ai.Tool.Call.Arguments",
+          "x-ellipsis-field": "arguments"
+        },
+        "gen_ai.tool.call.id": {
+          "description": "The call's ID. A call made by a child agent is prefixed with the child's ID and a slash.",
+          "title": "Gen Ai.Tool.Call.Id",
+          "type": "string",
+          "x-ellipsis-field": "call_id"
+        },
+        "gen_ai.tool.call.result": {
+          "default": null,
+          "description": "What the tool returned.",
+          "title": "Gen Ai.Tool.Call.Result",
+          "x-ellipsis-field": "result"
+        },
+        "gen_ai.tool.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The tool's name as the harness names it, such as `Bash`, when the harness gives one.",
+          "title": "Gen Ai.Tool.Name",
+          "x-ellipsis-field": "name"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "gen_ai.tool.call.id"
+      ],
+      "title": "ToolCall",
+      "type": "object"
+    },
+    "ToolDecision": {
+      "description": "`ellipsis.tool.decision`: the harness decided whether a tool call may\nrun, before it started. Reported by the harness itself.",
+      "properties": {
+        "ellipsis.execution.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The run of the agent on one environment that wrote the record.",
+          "title": "Ellipsis.Execution.Id",
+          "x-ellipsis-field": "execution_id"
+        },
+        "ellipsis.feed.seq": {
+          "description": "The record's position in the session's log, unique and increasing. Resume a stream after it with `after_seq`. Positions can skip numbers.",
+          "title": "Ellipsis.Feed.Seq",
+          "type": "integer",
+          "x-ellipsis-field": "feed_seq"
+        },
+        "ellipsis.harness.event_name": {
+          "description": "The harness's own name for the event, such as `claude_code.tool_decision`.",
+          "title": "Ellipsis.Harness.Event Name",
+          "type": "string",
+          "x-ellipsis-field": "harness_event_name"
+        },
+        "ellipsis.harness.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The session's harness, one of `claude_code`, `codex`, or `antigravity`.",
+          "title": "Ellipsis.Harness.Name",
+          "x-ellipsis-field": "harness"
+        },
+        "ellipsis.message.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The message the record belongs to, either the message itself or something that happened while answering it.",
+          "title": "Ellipsis.Message.Id",
+          "x-ellipsis-field": "message_id"
+        },
+        "ellipsis.tool.decision.outcome": {
+          "description": "The decision as the harness names it, such as `accept` or `reject` from Claude Code, or `approved` or `denied` from Codex.",
+          "title": "Ellipsis.Tool.Decision.Outcome",
+          "type": "string",
+          "x-ellipsis-field": "decision"
+        },
+        "ellipsis.tool.decision.source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What decided, as the harness names it, such as `config` or `user`.",
+          "title": "Ellipsis.Tool.Decision.Source",
+          "x-ellipsis-field": "source"
+        },
+        "ellipsis.turn.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The turn the record belongs to. Messages answered together share a turn.",
+          "title": "Ellipsis.Turn.Id",
+          "x-ellipsis-field": "turn_id"
+        },
+        "gen_ai.conversation.id": {
+          "description": "The session the record belongs to.",
+          "title": "Gen Ai.Conversation.Id",
+          "type": "string",
+          "x-ellipsis-field": "session_id"
+        },
+        "gen_ai.tool.call.id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The call's ID, when the harness gives one.",
+          "title": "Gen Ai.Tool.Call.Id",
+          "x-ellipsis-field": "call_id"
+        },
+        "gen_ai.tool.name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The tool's name as the harness names it.",
+          "title": "Gen Ai.Tool.Name",
+          "x-ellipsis-field": "tool_name"
+        },
+        "log.record.uid": {
+          "description": "The record's stable ID. Two writes of one record share it, so use it to drop a repeated record.",
+          "title": "Log.Record.Uid",
+          "type": "string",
+          "x-ellipsis-field": "uid"
+        }
+      },
+      "required": [
+        "log.record.uid",
+        "ellipsis.feed.seq",
+        "gen_ai.conversation.id",
+        "ellipsis.harness.event_name",
+        "ellipsis.tool.decision.outcome"
+      ],
+      "title": "ToolDecision",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The events of a session's log. Each record's `eventName` names one event in `x-ellipsis-events`, whose `attributes` model lists the attributes it carries, keyed by attribute name. Output from preparing the environment has no event name. Ignore unknown events and attributes.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/LogAttributes"
+    },
+    {
+      "$ref": "#/$defs/MessageReceived"
+    },
+    {
+      "$ref": "#/$defs/MessageQueued"
+    },
+    {
+      "$ref": "#/$defs/MessageStarted"
+    },
+    {
+      "$ref": "#/$defs/MessageRequeued"
+    },
+    {
+      "$ref": "#/$defs/MessageEnded"
+    },
+    {
+      "$ref": "#/$defs/EnvironmentPhase"
+    },
+    {
+      "$ref": "#/$defs/EnvironmentOutput"
+    },
+    {
+      "$ref": "#/$defs/EnvironmentReady"
+    },
+    {
+      "$ref": "#/$defs/EnvironmentAsleep"
+    },
+    {
+      "$ref": "#/$defs/EnvironmentAwake"
+    },
+    {
+      "$ref": "#/$defs/SessionClosed"
+    },
+    {
+      "$ref": "#/$defs/GithubPullRequestOpened"
+    },
+    {
+      "$ref": "#/$defs/GithubCommitPushed"
+    },
+    {
+      "$ref": "#/$defs/AgentMessage"
+    },
+    {
+      "$ref": "#/$defs/AgentThought"
+    },
+    {
+      "$ref": "#/$defs/ToolCall"
+    },
+    {
+      "$ref": "#/$defs/AgentPlan"
+    },
+    {
+      "$ref": "#/$defs/ChildUpdated"
+    },
+    {
+      "$ref": "#/$defs/ChildMessage"
+    },
+    {
+      "$ref": "#/$defs/ContextUpdated"
+    },
+    {
+      "$ref": "#/$defs/AgentResult"
+    },
+    {
+      "$ref": "#/$defs/AgentError"
+    },
+    {
+      "$ref": "#/$defs/InferenceDetails"
+    },
+    {
+      "$ref": "#/$defs/ToolDecision"
+    }
+  ],
+  "title": "SessionLogEvents",
+  "x-ellipsis-events": [
+    {
+      "attributes": "MessageReceived",
+      "body": "The message text.",
+      "event_name": "ellipsis.message.received",
+      "severity_number": 9
+    },
+    {
+      "attributes": "MessageQueued",
+      "body": null,
+      "event_name": "ellipsis.message.queued",
+      "severity_number": 9
+    },
+    {
+      "attributes": "MessageStarted",
+      "body": null,
+      "event_name": "ellipsis.message.started",
+      "severity_number": 9
+    },
+    {
+      "attributes": "MessageRequeued",
+      "body": null,
+      "event_name": "ellipsis.message.requeued",
+      "severity_number": 13
+    },
+    {
+      "attributes": "MessageEnded",
+      "body": null,
+      "event_name": "ellipsis.message.ended",
+      "severity_number": 9
+    },
+    {
+      "attributes": "EnvironmentPhase",
+      "body": null,
+      "event_name": "ellipsis.environment.phase",
+      "severity_number": 9
+    },
+    {
+      "attributes": "EnvironmentOutput",
+      "body": "The output's lines.",
+      "event_name": null,
+      "severity_number": 9
+    },
+    {
+      "attributes": "EnvironmentReady",
+      "body": null,
+      "event_name": "ellipsis.environment.ready",
+      "severity_number": 9
+    },
+    {
+      "attributes": "EnvironmentAsleep",
+      "body": null,
+      "event_name": "ellipsis.environment.asleep",
+      "severity_number": 9
+    },
+    {
+      "attributes": "EnvironmentAwake",
+      "body": null,
+      "event_name": "ellipsis.environment.awake",
+      "severity_number": 9
+    },
+    {
+      "attributes": "SessionClosed",
+      "body": null,
+      "event_name": "ellipsis.session.closed",
+      "severity_number": 9
+    },
+    {
+      "attributes": "GithubPullRequestOpened",
+      "body": null,
+      "event_name": "ellipsis.github.pull_request.opened",
+      "severity_number": 9
+    },
+    {
+      "attributes": "GithubCommitPushed",
+      "body": null,
+      "event_name": "ellipsis.github.commit.pushed",
+      "severity_number": 9
+    },
+    {
+      "attributes": "AgentMessage",
+      "body": "The text.",
+      "event_name": "ellipsis.agent.message",
+      "severity_number": 9
+    },
+    {
+      "attributes": "AgentThought",
+      "body": "The reasoning summary.",
+      "event_name": "ellipsis.agent.thought",
+      "severity_number": 9
+    },
+    {
+      "attributes": "ToolCall",
+      "body": null,
+      "event_name": "ellipsis.tool.started",
+      "severity_number": 9
+    },
+    {
+      "attributes": "ToolCall",
+      "body": null,
+      "event_name": "ellipsis.tool.completed",
+      "severity_number": 9
+    },
+    {
+      "attributes": "ToolCall",
+      "body": null,
+      "event_name": "ellipsis.tool.failed",
+      "severity_number": 13
+    },
+    {
+      "attributes": "AgentPlan",
+      "body": null,
+      "event_name": "ellipsis.agent.plan",
+      "severity_number": 9
+    },
+    {
+      "attributes": "ChildUpdated",
+      "body": null,
+      "event_name": "ellipsis.child.updated",
+      "severity_number": 9
+    },
+    {
+      "attributes": "ChildMessage",
+      "body": "The text.",
+      "event_name": "ellipsis.child.message",
+      "severity_number": 9
+    },
+    {
+      "attributes": "ContextUpdated",
+      "body": null,
+      "event_name": "ellipsis.context.updated",
+      "severity_number": 9
+    },
+    {
+      "attributes": "AgentResult",
+      "body": null,
+      "event_name": "ellipsis.agent.result",
+      "severity_number": 9
+    },
+    {
+      "attributes": "AgentError",
+      "body": "Why the turn failed.",
+      "event_name": "ellipsis.agent.error",
+      "severity_number": 17
+    },
+    {
+      "attributes": "InferenceDetails",
+      "body": null,
+      "event_name": "gen_ai.client.inference.operation.details",
+      "severity_number": 5
+    },
+    {
+      "attributes": "ToolDecision",
+      "body": null,
+      "event_name": "ellipsis.tool.decision",
+      "severity_number": 9
+    }
+  ]
+}

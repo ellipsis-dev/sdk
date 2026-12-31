@@ -1,0 +1,2091 @@
+{
+  "close_code": 1000,
+  "description": "Golden session stream: recorded from the server loop by test_sdk_golden_fixture.py; ids, timestamps and durations normalized. Pins frame SEQUENCING and behavior \u2014 shape is owned by schema/frames.schema.json and each record's events by schema/events.schema.json.",
+  "frames": [
+    {
+      "session": {
+        "access": [
+          {
+            "allow": [
+              "all"
+            ],
+            "to": "all"
+          }
+        ],
+        "agent": {
+          "config": {
+            "approval": null,
+            "dream": null,
+            "ellipsis": {
+              "description": null,
+              "enabled": true,
+              "kind": "agent",
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "name": "stream-test-agent",
+              "version": "v1"
+            },
+            "input": null,
+            "queue": null,
+            "session": {
+              "artifacts": [],
+              "budget": {
+                "day": null,
+                "month": null,
+                "session": null,
+                "week": null
+              },
+              "conversation": {
+                "interactive": true
+              },
+              "environment": {
+                "compute": {
+                  "cpu": null,
+                  "idle": null,
+                  "memory": null
+                },
+                "hooks": {
+                  "after_checkout": null,
+                  "before_start": null,
+                  "build_base": null,
+                  "post_clone": null,
+                  "post_start": null,
+                  "validate": null
+                },
+                "mcp": [],
+                "repositories": [],
+                "variables": []
+              },
+              "functions": [],
+              "harness": {
+                "effort": null,
+                "fallback_model": null,
+                "max_turns": null,
+                "model": "claude-opus-5-5",
+                "settings": null,
+                "type": "claude_code"
+              },
+              "mcp": [],
+              "memories": [],
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "output": null,
+              "permissions": {
+                "ellipsis": null,
+                "github": null,
+                "internet": null
+              },
+              "prompt": "Do something",
+              "skills": []
+            },
+            "trigger": null
+          },
+          "id": null,
+          "kind": "agent",
+          "name": "stream-test-agent",
+          "sha": "2ff2e2aeb6d2eeedd92d96ef104208c32bce0449f0c27c4197e243144365ec4a"
+        },
+        "approval": null,
+        "archived": null,
+        "artifacts": [],
+        "budget": {
+          "limit": 1000000,
+          "source": "account"
+        },
+        "content_deleted_at": null,
+        "conversation": {
+          "interactive": true,
+          "prompting": {
+            "blocked_reason": null,
+            "detail": null,
+            "enabled": true,
+            "surface_name": null
+          }
+        },
+        "cost": {
+          "charged": 0,
+          "compute": {
+            "e2b": 0,
+            "platform": 0,
+            "total": 0
+          },
+          "cpu": 0,
+          "fee": 0,
+          "llm": {
+            "all": {
+              "anthropic": 0,
+              "claude_subscription": 0,
+              "codex_subscription": 0,
+              "openai": 0,
+              "platform": 0,
+              "total": 0
+            },
+            "by_model": []
+          },
+          "memory": 0,
+          "total": 0
+        },
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "dream": false,
+        "environment": {
+          "compute": {
+            "cpu": null,
+            "idle": null,
+            "memory": null
+          },
+          "hooks": {
+            "after_checkout": null,
+            "before_start": null,
+            "build_base": null,
+            "post_clone": null,
+            "post_start": null,
+            "validate": null
+          },
+          "id": null,
+          "mcp": [],
+          "repositories": [],
+          "source": null,
+          "status": "asleep",
+          "variables": []
+        },
+        "error": null,
+        "event": null,
+        "functions": [],
+        "harness": {
+          "effort": null,
+          "fallback_model": null,
+          "max_turns": null,
+          "model": "claude-opus-5-5",
+          "settings": null,
+          "type": "claude_code"
+        },
+        "id": "session_GOLDEN",
+        "locked": false,
+        "mcp": [],
+        "memories": [],
+        "metadata": {
+          "annotations": {},
+          "labels": []
+        },
+        "outcome": null,
+        "output": null,
+        "owner": null,
+        "permissions": {
+          "ellipsis": null,
+          "github": null,
+          "internet": null
+        },
+        "prompt": null,
+        "queue": {
+          "priority": 50
+        },
+        "review": null,
+        "scm": {
+          "github": null
+        },
+        "skills": [],
+        "source": "cli",
+        "status": "running",
+        "summary": null,
+        "tokens": {
+          "all": {
+            "cache_creation": 0,
+            "cache_read": 0,
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "by_model": []
+        },
+        "updated_at": "2026-01-01T00:00:00+00:00",
+        "url": "https://app.example.dev/customer_GOLDEN/sessions/session_GOLDEN",
+        "user": null,
+        "wait_ms": null
+      },
+      "type": "session"
+    },
+    {
+      "records": [
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_message_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "2"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.index",
+                          "value": {
+                            "intValue": "0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.images",
+                          "value": {
+                            "arrayValue": {
+                              "values": []
+                            }
+                          }
+                        }
+                      ],
+                      "body": {
+                        "stringValue": "Do something"
+                      },
+                      "eventName": "ellipsis.message.received",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_message_started_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "3"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.execution.id",
+                          "value": {
+                            "stringValue": "exec_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "eventName": "ellipsis.message.started",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "4"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.execution.id",
+                          "value": {
+                            "stringValue": "exec_GOLDEN_fixture"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "body": {
+                        "stringValue": "step 0"
+                      },
+                      "eventName": "ellipsis.agent.message",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_2"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "5"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.execution.id",
+                          "value": {
+                            "stringValue": "exec_GOLDEN_fixture"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "body": {
+                        "stringValue": "step 1"
+                      },
+                      "eventName": "ellipsis.agent.message",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_message_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "7"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.index",
+                          "value": {
+                            "intValue": "1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.images",
+                          "value": {
+                            "arrayValue": {
+                              "values": []
+                            }
+                          }
+                        }
+                      ],
+                      "body": {
+                        "stringValue": "please also update the docs"
+                      },
+                      "eventName": "ellipsis.message.received",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "type": "records"
+    },
+    {
+      "records": [
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_message_ended_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "8"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_0"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.status",
+                          "value": {
+                            "stringValue": "completed"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.duration_ms",
+                          "value": {
+                            "intValue": "1000"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.tokens",
+                          "value": {
+                            "kvlistValue": {
+                              "values": [
+                                {
+                                  "key": "all",
+                                  "value": {
+                                    "kvlistValue": {
+                                      "values": [
+                                        {
+                                          "key": "input",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "output",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "cache_read",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "cache_creation",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "total",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "key": "by_model",
+                                  "value": {
+                                    "arrayValue": {
+                                      "values": []
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.cost",
+                          "value": {
+                            "kvlistValue": {
+                              "values": [
+                                {
+                                  "key": "llm",
+                                  "value": {
+                                    "kvlistValue": {
+                                      "values": [
+                                        {
+                                          "key": "all",
+                                          "value": {
+                                            "kvlistValue": {
+                                              "values": [
+                                                {
+                                                  "key": "platform",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "anthropic",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "openai",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "claude_subscription",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "codex_subscription",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "total",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "key": "by_model",
+                                          "value": {
+                                            "arrayValue": {
+                                              "values": []
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "key": "cpu",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "memory",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "compute",
+                                  "value": {
+                                    "kvlistValue": {
+                                      "values": [
+                                        {
+                                          "key": "platform",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "e2b",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "total",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "key": "fee",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "charged",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "total",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "eventName": "ellipsis.message.ended",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_message_started_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "9"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.execution.id",
+                          "value": {
+                            "stringValue": "exec_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "eventName": "ellipsis.message.started",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "type": "records"
+    },
+    {
+      "session": {
+        "access": [
+          {
+            "allow": [
+              "all"
+            ],
+            "to": "all"
+          }
+        ],
+        "agent": {
+          "config": {
+            "approval": null,
+            "dream": null,
+            "ellipsis": {
+              "description": null,
+              "enabled": true,
+              "kind": "agent",
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "name": "stream-test-agent",
+              "version": "v1"
+            },
+            "input": null,
+            "queue": null,
+            "session": {
+              "artifacts": [],
+              "budget": {
+                "day": null,
+                "month": null,
+                "session": null,
+                "week": null
+              },
+              "conversation": {
+                "interactive": true
+              },
+              "environment": {
+                "compute": {
+                  "cpu": null,
+                  "idle": null,
+                  "memory": null
+                },
+                "hooks": {
+                  "after_checkout": null,
+                  "before_start": null,
+                  "build_base": null,
+                  "post_clone": null,
+                  "post_start": null,
+                  "validate": null
+                },
+                "mcp": [],
+                "repositories": [],
+                "variables": []
+              },
+              "functions": [],
+              "harness": {
+                "effort": null,
+                "fallback_model": null,
+                "max_turns": null,
+                "model": "claude-opus-5-5",
+                "settings": null,
+                "type": "claude_code"
+              },
+              "mcp": [],
+              "memories": [],
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "output": null,
+              "permissions": {
+                "ellipsis": null,
+                "github": null,
+                "internet": null
+              },
+              "prompt": "Do something",
+              "skills": []
+            },
+            "trigger": null
+          },
+          "id": null,
+          "kind": "agent",
+          "name": "stream-test-agent",
+          "sha": "2ff2e2aeb6d2eeedd92d96ef104208c32bce0449f0c27c4197e243144365ec4a"
+        },
+        "approval": null,
+        "archived": null,
+        "artifacts": [],
+        "budget": {
+          "limit": 1000000,
+          "source": "account"
+        },
+        "content_deleted_at": null,
+        "conversation": {
+          "interactive": true,
+          "prompting": {
+            "blocked_reason": null,
+            "detail": null,
+            "enabled": true,
+            "surface_name": null
+          }
+        },
+        "cost": {
+          "charged": 0,
+          "compute": {
+            "e2b": 0,
+            "platform": 0,
+            "total": 0
+          },
+          "cpu": 0,
+          "fee": 0,
+          "llm": {
+            "all": {
+              "anthropic": 0,
+              "claude_subscription": 0,
+              "codex_subscription": 0,
+              "openai": 0,
+              "platform": 0,
+              "total": 0
+            },
+            "by_model": []
+          },
+          "memory": 0,
+          "total": 0
+        },
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "dream": false,
+        "environment": {
+          "compute": {
+            "cpu": null,
+            "idle": null,
+            "memory": null
+          },
+          "hooks": {
+            "after_checkout": null,
+            "before_start": null,
+            "build_base": null,
+            "post_clone": null,
+            "post_start": null,
+            "validate": null
+          },
+          "id": null,
+          "mcp": [],
+          "repositories": [],
+          "source": null,
+          "status": "asleep",
+          "variables": []
+        },
+        "error": null,
+        "event": null,
+        "functions": [],
+        "harness": {
+          "effort": null,
+          "fallback_model": null,
+          "max_turns": null,
+          "model": "claude-opus-5-5",
+          "settings": null,
+          "type": "claude_code"
+        },
+        "id": "session_GOLDEN",
+        "locked": false,
+        "mcp": [],
+        "memories": [],
+        "metadata": {
+          "annotations": {},
+          "labels": []
+        },
+        "outcome": null,
+        "output": null,
+        "owner": null,
+        "permissions": {
+          "ellipsis": null,
+          "github": null,
+          "internet": null
+        },
+        "prompt": null,
+        "queue": {
+          "priority": 50
+        },
+        "review": null,
+        "scm": {
+          "github": null
+        },
+        "skills": [],
+        "source": "cli",
+        "status": "running",
+        "summary": null,
+        "tokens": {
+          "all": {
+            "cache_creation": 0,
+            "cache_read": 0,
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "by_model": []
+        },
+        "updated_at": "2026-01-01T00:00:00+00:00",
+        "url": "https://app.example.dev/customer_GOLDEN/sessions/session_GOLDEN",
+        "user": null,
+        "wait_ms": null
+      },
+      "type": "session"
+    },
+    {
+      "records": [
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_3"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "10"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.execution.id",
+                          "value": {
+                            "stringValue": "exec_GOLDEN_fixture"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "body": {
+                        "stringValue": "Checking the docs."
+                      },
+                      "eventName": "ellipsis.agent.thought",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "type": "records"
+    },
+    {
+      "kind": "text",
+      "message_id": "message_GOLDEN_1",
+      "output_tokens": 4,
+      "text": "On it \u2014 ",
+      "type": "delta"
+    },
+    {
+      "records": [
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_4"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "11"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.execution.id",
+                          "value": {
+                            "stringValue": "exec_GOLDEN_fixture"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "body": {
+                        "stringValue": "Docs updated."
+                      },
+                      "eventName": "ellipsis.agent.message",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "type": "records"
+    },
+    {
+      "records": [
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_message_ended_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "12"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.id",
+                          "value": {
+                            "stringValue": "message_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.turn.id",
+                          "value": {
+                            "stringValue": "turn_GOLDEN_1"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.status",
+                          "value": {
+                            "stringValue": "completed"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.duration_ms",
+                          "value": {
+                            "intValue": "1000"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.tokens",
+                          "value": {
+                            "kvlistValue": {
+                              "values": [
+                                {
+                                  "key": "all",
+                                  "value": {
+                                    "kvlistValue": {
+                                      "values": [
+                                        {
+                                          "key": "input",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "output",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "cache_read",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "cache_creation",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "total",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "key": "by_model",
+                                  "value": {
+                                    "arrayValue": {
+                                      "values": []
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "key": "ellipsis.message.cost",
+                          "value": {
+                            "kvlistValue": {
+                              "values": [
+                                {
+                                  "key": "llm",
+                                  "value": {
+                                    "kvlistValue": {
+                                      "values": [
+                                        {
+                                          "key": "all",
+                                          "value": {
+                                            "kvlistValue": {
+                                              "values": [
+                                                {
+                                                  "key": "platform",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "anthropic",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "openai",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "claude_subscription",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "codex_subscription",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                },
+                                                {
+                                                  "key": "total",
+                                                  "value": {
+                                                    "intValue": "0"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "key": "by_model",
+                                          "value": {
+                                            "arrayValue": {
+                                              "values": []
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "key": "cpu",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "memory",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "compute",
+                                  "value": {
+                                    "kvlistValue": {
+                                      "values": [
+                                        {
+                                          "key": "platform",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "e2b",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        },
+                                        {
+                                          "key": "total",
+                                          "value": {
+                                            "intValue": "0"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                {
+                                  "key": "fee",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "charged",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                },
+                                {
+                                  "key": "total",
+                                  "value": {
+                                    "intValue": "0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "eventName": "ellipsis.message.ended",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "type": "records"
+    },
+    {
+      "session": {
+        "access": [
+          {
+            "allow": [
+              "all"
+            ],
+            "to": "all"
+          }
+        ],
+        "agent": {
+          "config": {
+            "approval": null,
+            "dream": null,
+            "ellipsis": {
+              "description": null,
+              "enabled": true,
+              "kind": "agent",
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "name": "stream-test-agent",
+              "version": "v1"
+            },
+            "input": null,
+            "queue": null,
+            "session": {
+              "artifacts": [],
+              "budget": {
+                "day": null,
+                "month": null,
+                "session": null,
+                "week": null
+              },
+              "conversation": {
+                "interactive": true
+              },
+              "environment": {
+                "compute": {
+                  "cpu": null,
+                  "idle": null,
+                  "memory": null
+                },
+                "hooks": {
+                  "after_checkout": null,
+                  "before_start": null,
+                  "build_base": null,
+                  "post_clone": null,
+                  "post_start": null,
+                  "validate": null
+                },
+                "mcp": [],
+                "repositories": [],
+                "variables": []
+              },
+              "functions": [],
+              "harness": {
+                "effort": null,
+                "fallback_model": null,
+                "max_turns": null,
+                "model": "claude-opus-5-5",
+                "settings": null,
+                "type": "claude_code"
+              },
+              "mcp": [],
+              "memories": [],
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "output": null,
+              "permissions": {
+                "ellipsis": null,
+                "github": null,
+                "internet": null
+              },
+              "prompt": "Do something",
+              "skills": []
+            },
+            "trigger": null
+          },
+          "id": null,
+          "kind": "agent",
+          "name": "stream-test-agent",
+          "sha": "2ff2e2aeb6d2eeedd92d96ef104208c32bce0449f0c27c4197e243144365ec4a"
+        },
+        "approval": null,
+        "archived": null,
+        "artifacts": [],
+        "budget": {
+          "limit": 1000000,
+          "source": "account"
+        },
+        "content_deleted_at": null,
+        "conversation": {
+          "interactive": true,
+          "prompting": {
+            "blocked_reason": null,
+            "detail": null,
+            "enabled": true,
+            "surface_name": null
+          }
+        },
+        "cost": {
+          "charged": 0,
+          "compute": {
+            "e2b": 0,
+            "platform": 0,
+            "total": 0
+          },
+          "cpu": 0,
+          "fee": 0,
+          "llm": {
+            "all": {
+              "anthropic": 0,
+              "claude_subscription": 0,
+              "codex_subscription": 0,
+              "openai": 0,
+              "platform": 0,
+              "total": 0
+            },
+            "by_model": []
+          },
+          "memory": 0,
+          "total": 0
+        },
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "dream": false,
+        "environment": {
+          "compute": {
+            "cpu": null,
+            "idle": null,
+            "memory": null
+          },
+          "hooks": {
+            "after_checkout": null,
+            "before_start": null,
+            "build_base": null,
+            "post_clone": null,
+            "post_start": null,
+            "validate": null
+          },
+          "id": null,
+          "mcp": [],
+          "repositories": [],
+          "source": null,
+          "status": "asleep",
+          "variables": []
+        },
+        "error": null,
+        "event": null,
+        "functions": [],
+        "harness": {
+          "effort": null,
+          "fallback_model": null,
+          "max_turns": null,
+          "model": "claude-opus-5-5",
+          "settings": null,
+          "type": "claude_code"
+        },
+        "id": "session_GOLDEN",
+        "locked": false,
+        "mcp": [],
+        "memories": [],
+        "metadata": {
+          "annotations": {},
+          "labels": []
+        },
+        "outcome": "unreported",
+        "output": null,
+        "owner": null,
+        "permissions": {
+          "ellipsis": null,
+          "github": null,
+          "internet": null
+        },
+        "prompt": null,
+        "queue": {
+          "priority": 50
+        },
+        "review": null,
+        "scm": {
+          "github": null
+        },
+        "skills": [],
+        "source": "cli",
+        "status": "idle",
+        "summary": null,
+        "tokens": {
+          "all": {
+            "cache_creation": 0,
+            "cache_read": 0,
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "by_model": []
+        },
+        "updated_at": "2026-01-01T00:00:00+00:00",
+        "url": "https://app.example.dev/customer_GOLDEN/sessions/session_GOLDEN",
+        "user": null,
+        "wait_ms": null
+      },
+      "type": "session"
+    },
+    {
+      "status": "idle",
+      "through_seq": "12",
+      "type": "checkpoint"
+    },
+    {
+      "records": [
+        {
+          "resourceLogs": [
+            {
+              "resource": {
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "ellipsis"
+                    }
+                  }
+                ]
+              },
+              "scopeLogs": [
+                {
+                  "logRecords": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "log.record.uid",
+                          "value": {
+                            "stringValue": "record_GOLDEN_session_closed"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.feed.seq",
+                          "value": {
+                            "intValue": "13"
+                          }
+                        },
+                        {
+                          "key": "gen_ai.conversation.id",
+                          "value": {
+                            "stringValue": "session_GOLDEN"
+                          }
+                        },
+                        {
+                          "key": "ellipsis.harness.name",
+                          "value": {
+                            "stringValue": "claude_code"
+                          }
+                        }
+                      ],
+                      "eventName": "ellipsis.session.closed",
+                      "severityNumber": 9,
+                      "timeUnixNano": "1767225600000000000"
+                    }
+                  ],
+                  "scope": {
+                    "name": "ellipsis.agents"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "type": "records"
+    },
+    {
+      "session": {
+        "access": [
+          {
+            "allow": [
+              "all"
+            ],
+            "to": "all"
+          }
+        ],
+        "agent": {
+          "config": {
+            "approval": null,
+            "dream": null,
+            "ellipsis": {
+              "description": null,
+              "enabled": true,
+              "kind": "agent",
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "name": "stream-test-agent",
+              "version": "v1"
+            },
+            "input": null,
+            "queue": null,
+            "session": {
+              "artifacts": [],
+              "budget": {
+                "day": null,
+                "month": null,
+                "session": null,
+                "week": null
+              },
+              "conversation": {
+                "interactive": true
+              },
+              "environment": {
+                "compute": {
+                  "cpu": null,
+                  "idle": null,
+                  "memory": null
+                },
+                "hooks": {
+                  "after_checkout": null,
+                  "before_start": null,
+                  "build_base": null,
+                  "post_clone": null,
+                  "post_start": null,
+                  "validate": null
+                },
+                "mcp": [],
+                "repositories": [],
+                "variables": []
+              },
+              "functions": [],
+              "harness": {
+                "effort": null,
+                "fallback_model": null,
+                "max_turns": null,
+                "model": "claude-opus-5-5",
+                "settings": null,
+                "type": "claude_code"
+              },
+              "mcp": [],
+              "memories": [],
+              "metadata": {
+                "annotations": {},
+                "labels": []
+              },
+              "output": null,
+              "permissions": {
+                "ellipsis": null,
+                "github": null,
+                "internet": null
+              },
+              "prompt": "Do something",
+              "skills": []
+            },
+            "trigger": null
+          },
+          "id": null,
+          "kind": "agent",
+          "name": "stream-test-agent",
+          "sha": "2ff2e2aeb6d2eeedd92d96ef104208c32bce0449f0c27c4197e243144365ec4a"
+        },
+        "approval": null,
+        "archived": {
+          "at": "2026-01-01T00:00:00+00:00",
+          "by": null,
+          "deletes_at": "2026-01-01T00:00:00+00:00"
+        },
+        "artifacts": [],
+        "budget": {
+          "limit": 1000000,
+          "source": "account"
+        },
+        "content_deleted_at": null,
+        "conversation": {
+          "interactive": true,
+          "prompting": {
+            "blocked_reason": "closed",
+            "detail": "This session is closed and cannot receive messages. Start a new session to continue.",
+            "enabled": false,
+            "surface_name": null
+          }
+        },
+        "cost": {
+          "charged": 0,
+          "compute": {
+            "e2b": 0,
+            "platform": 0,
+            "total": 0
+          },
+          "cpu": 0,
+          "fee": 0,
+          "llm": {
+            "all": {
+              "anthropic": 0,
+              "claude_subscription": 0,
+              "codex_subscription": 0,
+              "openai": 0,
+              "platform": 0,
+              "total": 0
+            },
+            "by_model": []
+          },
+          "memory": 0,
+          "total": 0
+        },
+        "created_at": "2026-01-01T00:00:00+00:00",
+        "dream": false,
+        "environment": {
+          "compute": {
+            "cpu": null,
+            "idle": null,
+            "memory": null
+          },
+          "hooks": {
+            "after_checkout": null,
+            "before_start": null,
+            "build_base": null,
+            "post_clone": null,
+            "post_start": null,
+            "validate": null
+          },
+          "id": null,
+          "mcp": [],
+          "repositories": [],
+          "source": null,
+          "status": "asleep",
+          "variables": []
+        },
+        "error": null,
+        "event": null,
+        "functions": [],
+        "harness": {
+          "effort": null,
+          "fallback_model": null,
+          "max_turns": null,
+          "model": "claude-opus-5-5",
+          "settings": null,
+          "type": "claude_code"
+        },
+        "id": "session_GOLDEN",
+        "locked": false,
+        "mcp": [],
+        "memories": [],
+        "metadata": {
+          "annotations": {},
+          "labels": []
+        },
+        "outcome": "unreported",
+        "output": null,
+        "owner": null,
+        "permissions": {
+          "ellipsis": null,
+          "github": null,
+          "internet": null
+        },
+        "prompt": null,
+        "queue": {
+          "priority": 50
+        },
+        "review": null,
+        "scm": {
+          "github": null
+        },
+        "skills": [],
+        "source": "cli",
+        "status": "closed",
+        "summary": null,
+        "tokens": {
+          "all": {
+            "cache_creation": 0,
+            "cache_read": 0,
+            "input": 0,
+            "output": 0,
+            "total": 0
+          },
+          "by_model": []
+        },
+        "updated_at": "2026-01-01T00:00:00+00:00",
+        "url": "https://app.example.dev/customer_GOLDEN/sessions/session_GOLDEN",
+        "user": null,
+        "wait_ms": null
+      },
+      "type": "session"
+    },
+    {
+      "status": "closed",
+      "through_seq": "13",
+      "type": "checkpoint"
+    }
+  ]
+}
